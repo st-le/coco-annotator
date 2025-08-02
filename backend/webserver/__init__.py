@@ -1,6 +1,7 @@
 import eventlet
 eventlet.monkey_patch(thread=False)
 
+
 import sys
 import workers
 
@@ -14,7 +15,7 @@ from database import (
 from flask import Flask
 from flask_cors import CORS
 from flask_socketio import SocketIO
-from werkzeug.contrib.fixers import ProxyFix
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from celery import Celery
 
@@ -49,6 +50,9 @@ def create_app():
 
     flask.wsgi_app = ProxyFix(flask.wsgi_app)
     flask.register_blueprint(api)
+
+    from .api.tools import tools_blueprint
+    flask.register_blueprint(tools_blueprint, url_prefix='/api/tools')
 
     login_manager.init_app(flask)
     socketio.init_app(flask, message_queue=Config.CELERY_BROKER_URL)

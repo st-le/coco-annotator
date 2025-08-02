@@ -25,3 +25,5 @@ h5py
 imgaug
 IPython[all]
 jupyter
+Werkzeug==0.16.1
+pycocotools
