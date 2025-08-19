@@ -3,10 +3,11 @@ import tempfile
 from flask import Blueprint, request, jsonify
 from pycocotools.coco import COCO
 # from authentication import login_required
+from flask_login import login_required
 
 tools_blueprint = Blueprint('tools', __name__)
 
-# @login_required
+@login_required
 @tools_blueprint.route('/statistics', methods=['POST'])
 def get_statistics_from_coco_file():
     """
